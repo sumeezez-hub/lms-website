@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduAlvoria LMS — Learn Without Limits</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/home.css" />
+</head>
+
+<body>
+
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <div class="navbar-logo-text">Edu<span>Alvoria</span></div>
+    </div>
+    <ul class="navbar-nav">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="announcment.html">Announcements</a></li>
+
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="course-detail.html" class="active">Courses Details</a></li>
+
+
+      <li><a href="dashboard-student.html">Student-Dashboard</a></li>
+      <li><a href="admin.dashboard.html">Admin Dashboard</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <a href="login.html" class="btn btn-outline-white btn-sm">Login</a>
+      <a href="register.html" class="btn btn-accent btn-sm">Register</a>
+    </div>
+    <div class="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+  <div class="mobile-nav">
+    <a href="index.html">Home</a>
+    <a href="courses.html">Courses</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="login.html">Login</a>
+    <a href="register.html">Register</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+      <div class="hero-grid-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span>🎓</span>
+        <span>Pakistan's Premier Learning Platform</span>
+      </div>
+      <h1>Learn Smarter.<br /><span class="hero-highlight">Grow Further.</span></h1>
+      <p class="hero-tagline">
+        EduAlvoria brings university-quality education to your screen. Browse courses,
+        enroll instantly, and track your journey to excellence.
+      </p>
+      <div class="hero-actions">
+        <a href="courses.html" class="btn btn-accent">Browse Courses →</a>
+        <a href="register.html" class="btn btn-outline-white">Get Started Free</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <strong>1,200+</strong>
+          <span>Students</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <strong>85+</strong>
+          <span>Courses</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <strong>40+</strong>
+          <span>Teachers</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-image-wrap">
+      <div class="hero-card-float hero-card-1">
+        <span>📚</span>
+        <div>
+          <strong>New Lesson!</strong>
+          <p>Data Structures — Lesson 4</p>
+        </div>
+      </div>
+      <div class="hero-illustration">
+        <div class="hero-ill-circle"></div>
+        <div class="hero-ill-inner">
+          <span class="hero-ill-icon">🎓</span>
+        </div>
+      </div>
+      <div class="hero-card-float hero-card-2">
+        <span>✅</span>
+        <div>
+          <strong>Assignment Submitted</strong>
+          <p>Physics Lab Report</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANNOUNCEMENTS -->
+  <section class="section announcements-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">📢 Latest Updates</div>
+        <h2 class="section-title">Announcements</h2>
+      </div>
+      <div class="announcements-grid reveal">
+        <div class="announcement-card urgent">
+          <div class="ann-icon">⚠️</div>
+          <div class="ann-body">
+            <div class="ann-label">Important</div>
+            <h4>Mid-Term Exams Schedule Released</h4>
+            <p>Mid-term examinations begin from May 5th. Check your department portal for the detailed timetable.</p>
+            <span class="ann-date">April 20, 2026</span>
+          </div>
+        </div>
+        <div class="announcement-card">
+          <div class="ann-icon">📝</div>
+          <div class="ann-body">
+            <div class="ann-label">Academic</div>
+            <h4>Course Registration Open for Semester 2</h4>
+            <p>Students can now register for Semester 2 courses. Registration closes on April 30th.</p>
+            <span class="ann-date">April 18, 2026</span>
+          </div>
+        </div>
+        <div class="announcement-card">
+          <div class="ann-icon">🏆</div>
+          <div class="ann-body">
+            <div class="ann-label">Achievement</div>
+            <h4>Annual Programming Competition</h4>
+            <p>Registration open for the Annual CS Programming Competition. Prizes worth PKR 50,000 up for grabs.</p>
+            <span class="ann-date">April 15, 2026</span>
+          </div>
+        </div>
+        <div class="announcement-card">
+          <div class="ann-icon">🎉</div>
+          <div class="ann-body">
+            <div class="ann-label">Event</div>
+            <h4>Guest Lecture: AI in Healthcare</h4>
+            <p>Industry expert Dr. Sara Khan will deliver a special lecture on AI applications in modern medicine.</p>
+            <span class="ann-date">April 12, 2026</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED COURSES -->
+  <section class="section courses-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">🔥 Popular Picks</div>
+        <h2 class="section-title">Featured Courses</h2>
+        <p>Handpicked by our faculty for maximum impact.</p>
+      </div>
+      <div class="courses-grid reveal">
+
+        <div class="course-card">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#1a3c5e,#2a5a8c)">
+            <span>💻</span>
+            <div class="course-thumb-badge"><span class="badge badge-accent">Beginner</span></div>
+          </div>
+          <div class="course-card-body">
+            <div class="course-card-title">Introduction to Computer Science</div>
+            <div class="course-card-instructor">👤 Dr. Ayesha Khan</div>
+            <p class="course-card-desc">Foundational programming concepts using Python. Perfect for absolute beginners
+              entering the world of CS.</p>
+            <div class="course-card-footer">
+              <span class="badge badge-primary">CS101</span>
+              <a href="course-detail.html" class="btn btn-primary btn-sm">Enroll Now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#7b2d8b,#a040c0)">
+            <span>📊</span>
+            <div class="course-thumb-badge"><span class="badge badge-success">Intermediate</span></div>
+          </div>
+          <div class="course-card-body">
+            <div class="course-card-title">Data Structures & Algorithms</div>
+            <div class="course-card-instructor">👤 Prof. Bilal Raza</div>
+            <p class="course-card-desc">Master arrays, linked lists, trees, and sorting algorithms with real coding
+              problems and projects.</p>
+            <div class="course-card-footer">
+              <span class="badge badge-primary">CS201</span>
+              <a href="course-detail.html" class="btn btn-primary btn-sm">Enroll Now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#1e7a45,#2ecc71)">
+            <span>🧪</span>
+            <div class="course-thumb-badge"><span class="badge badge-accent">Beginner</span></div>
+          </div>
+          <div class="course-card-body">
+            <div class="course-card-title">Physics — Mechanics & Dynamics</div>
+            <div class="course-card-instructor">👤 Dr. Omar Farooq</div>
+            <p class="course-card-desc">Comprehensive coverage of Newtonian mechanics, kinematics, and energy systems
+              with lab experiments.</p>
+            <div class="course-card-footer">
+              <span class="badge badge-primary">PHY101</span>
+              <a href="course-detail.html" class="btn btn-primary btn-sm">Enroll Now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#c0392b,#e74c3c)">
+            <span>📐</span>
+            <div class="course-thumb-badge"><span class="badge badge-success">Advanced</span></div>
+          </div>
+          <div class="course-card-body">
+            <div class="course-card-title">Calculus & Linear Algebra</div>
+            <div class="course-card-instructor">👤 Prof. Fatima Malik</div>
+            <p class="course-card-desc">Deep dive into differentiation, integration, matrices and vector spaces crucial
+              for engineering and CS.</p>
+            <div class="course-card-footer">
+              <span class="badge badge-primary">MAT201</span>
+              <a href="course-detail.html" class="btn btn-primary btn-sm">Enroll Now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#d68910,#e8a020)">
+            <span>🌐</span>
+            <div class="course-thumb-badge"><span class="badge badge-primary">Popular</span></div>
+          </div>
+          <div class="course-card-body">
+            <div class="course-card-title">Web Development — Full Stack</div>
+            <div class="course-card-instructor">👤 Eng. Zara Hussain</div>
+            <p class="course-card-desc">Build full-stack web applications from scratch using HTML, CSS, JavaScript,
+              Node.js and MongoDB.</p>
+            <div class="course-card-footer">
+              <span class="badge badge-primary">WEB301</span>
+              <a href="course-detail.html" class="btn btn-primary btn-sm">Enroll Now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="course-thumb" style="background:linear-gradient(135deg,#1a5276,#2980b9)">
+            <span>🤖</span>
+            <div class="course-thumb-badge"><span class="badge badge-success">Advanced</span></div>
+          </div>
+          <div class="course-card-body">
+            <div class="course-card-title">Artificial Intelligence Fundamentals</div>
+            <div class="course-card-instructor">👤 Dr. Hassan Siddiqui</div>
+            <p class="course-card-desc">Introduction to machine learning, neural networks, and AI ethics. Hands-on with
+              Python and TensorFlow.</p>
+            <div class="course-card-footer">
+              <span class="badge badge-primary">AI401</span>
+              <a href="course-detail.html" class="btn btn-primary btn-sm">Enroll Now</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="text-center mt-8 reveal">
+        <a href="courses.html" class="btn btn-outline">View All Courses →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section class="section benefits-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">✨ Why EduAlvoria</div>
+        <h2 class="section-title">Everything You Need to Excel</h2>
+        <p>A platform built for students and teachers who demand the best.</p>
+      </div>
+      <div class="benefits-grid reveal">
+        <div class="benefit-card">
+          <div class="benefit-icon">📖</div>
+          <h3>Easy Learning</h3>
+          <p>Intuitive course navigation, clear lesson structure, and progress tracking so you always know where you
+            stand.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">🎥</div>
+          <h3>Online Lectures</h3>
+          <p>High-quality video lectures from experienced faculty, available 24/7 on any device — watch at your own
+            pace.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">📋</div>
+          <h3>Assignments & Tracking</h3>
+          <p>Submit assignments digitally, get instant feedback, and track your scores and completion rates in real
+            time.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">📱</div>
+          <h3>Mobile Responsive</h3>
+          <p>Learn from your phone, tablet, or desktop. The platform adapts perfectly to any screen size.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">📣</div>
+          <h3>Instant Announcements</h3>
+          <p>Stay informed with real-time announcements from teachers and administrators about exams and events.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">🏅</div>
+          <h3>Track Your Progress</h3>
+          <p>Visual dashboards showing your enrolled courses, completed lessons, and pending tasks at a glance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">Edu<span>Alvoria</span></div>
+          <p>Empowering students and educators through technology-driven learning experiences.</p>
+          <div class="footer-social">
+            <a href="#">📘</a>
+            <a href="#">🐦</a>
+            <a href="#">💼</a>
+            <a href="#">📸</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Platform</h5>
+          <ul>
+            <li><a href="login.html">Student Login</a></li>
+            <li><a href="register.html">Register</a></li>
+            <li><a href="dashboard-student.html">Dashboard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <ul>
+            <li>📞 +92 331 2340098</li>
+            <li>✉️ info@thealvoria.com</li>
+            <li>🌐 thealvoria.com</li>
+            <li>📍 Karachi, Pakistan</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 EduAlvoria by The Alvoria. All rights reserved.</p>
+        <p>Designed with ❤️ for learners</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+
+</html>

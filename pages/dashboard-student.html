@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Dashboard — EduAlvoria LMS</title>
+  <link rel="stylesheet" href="../css/dashboard.css"/>
+  <link rel="stylesheet" href="../css/home.css"/>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<style>
+    /* Make full page flexible */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Main wrapper should grow */
+.main-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Page content should expand */
+.page-content {
+  flex: 1;
+}
+/* .footer {
+  margin-top: auto;
+} */
+</style>
+<body>
+  
+ <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <div class="navbar-logo-text">Edu<span>Alvoria</span></div>
+    </div>
+ <ul class="navbar-nav">
+      <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About</a></li>
+          <li><a href="announcment.html">Announcements</a></li>
+
+      <li><a href="courses.html">Courses</a></li>
+           <li><a href="course-detail.html" class="active">Courses Details</a></li>
+    
+   
+       <li><a href="dashboard-student.html">Student-Dashboard</a></li>
+        <li><a href="admin.dashboard.html">Admin Dashboard</a></li>
+    <li><a href="contact.html">Contact</a></li></ul> 
+    <div class="navbar-actions">
+      <a href="login.html" class="btn btn-outline-white btn-sm">Login</a>
+      <a href="register.html" class="btn btn-accent btn-sm">Register</a>
+    </div>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+  <div class="mobile-nav">
+    <a href="index.html">Home</a>
+    <a href="courses.html">Courses</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="login.html">Login</a>
+    <a href="register.html">Register</a>
+  </div>
+  <div class="sidebar-overlay"></div>
+  <div class="dashboard-wrapper">
+
+
+    <!-- MAIN -->
+    <main class="dashboard-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h2>Good Morning, Ahmad! 👋</h2>
+          <p>Thursday, April 23, 2026</p>
+        </div>
+        <div class="topbar-right">
+          <button class="topbar-icon-btn" onclick="showToast('No new messages','info')">
+            ✉️
+          </button>
+          <button class="topbar-icon-btn" onclick="showToast('3 new notifications','info')">
+            🔔
+            <span class="notif-badge">3</span>
+          </button>
+          <a href="profile.html" class="topbar-avatar">AK</a>
+          <button class="menu-toggle" onclick="">☰</button>
+        </div>
+      </header>
+
+      <div class="dashboard-content">
+        <div class="page-title">Dashboard Overview</div>
+        <div class="page-subtitle">Here's what's happening in your learning journey today.</div>
+
+        <!-- STATS GRID -->
+        <div class="stats-grid">
+          <div class="stat-card accent">
+            <div class="stat-icon">📚</div>
+            <div class="stat-info">
+              <h3 data-count="5">0</h3>
+              <p>Enrolled Courses</p>
+            </div>
+          </div>
+          <div class="stat-card danger">
+            <div class="stat-icon">⏳</div>
+            <div class="stat-info">
+              <h3 data-count="3">0</h3>
+              <p>Pending Assignments</p>
+            </div>
+          </div>
+          <div class="stat-card success">
+            <div class="stat-icon">✅</div>
+            <div class="stat-info">
+              <h3 data-count="24">0</h3>
+              <p>Completed Lessons</p>
+            </div>
+          </div>
+          <div class="stat-card info">
+            <div class="stat-icon">🏆</div>
+            <div class="stat-info">
+              <h3 data-count="68">0</h3>
+              <p>Overall Progress %</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTENT GRID -->
+        <div class="content-grid">
+          <!-- Course Progress -->
+          <div class="card">
+            <div class="card-header">
+              📊 Course Progress
+              <a href="my-courses.html" style="font-size:0.8rem;color:var(--primary-light);font-weight:500">View All →</a>
+            </div>
+            <div class="card-body">
+              <div class="course-progress-item">
+                <div class="cpi-header">
+                  <div>
+                    <div class="cpi-name">Introduction to Computer Science</div>
+                    <div class="cpi-sub">Dr. Ayesha Khan</div>
+                  </div>
+                  <span class="badge badge-success">78%</span>
+                </div>
+                <div class="progress-bar-wrap">
+                  <div class="progress-bar success" data-width="78" style="width:0%"></div>
+                </div>
+              </div>
+              <div class="course-progress-item">
+                <div class="cpi-header">
+                  <div>
+                    <div class="cpi-name">Data Structures & Algorithms</div>
+                    <div class="cpi-sub">Prof. Bilal Raza</div>
+                  </div>
+                  <span class="badge badge-primary">55%</span>
+                </div>
+                <div class="progress-bar-wrap">
+                  <div class="progress-bar" data-width="55" style="width:0%"></div>
+                </div>
+              </div>
+              <div class="course-progress-item">
+                <div class="cpi-header">
+                  <div>
+                    <div class="cpi-name">Physics — Mechanics</div>
+                    <div class="cpi-sub">Dr. Omar Farooq</div>
+                  </div>
+                  <span class="badge badge-accent">40%</span>
+                </div>
+                <div class="progress-bar-wrap">
+                  <div class="progress-bar accent" data-width="40" style="width:0%"></div>
+                </div>
+              </div>
+              <div class="course-progress-item">
+                <div class="cpi-header">
+                  <div>
+                    <div class="cpi-name">Web Development</div>
+                    <div class="cpi-sub">Eng. Zara Hussain</div>
+                  </div>
+                  <span class="badge badge-success">91%</span>
+                </div>
+                <div class="progress-bar-wrap">
+                  <div class="progress-bar success" data-width="91" style="width:0%"></div>
+                </div>
+              </div>
+              <div class="course-progress-item">
+                <div class="cpi-header">
+                  <div>
+                    <div class="cpi-name">Calculus & Linear Algebra</div>
+                    <div class="cpi-sub">Prof. Fatima Malik</div>
+                  </div>
+                  <span class="badge badge-danger">22%</span>
+                </div>
+                <div class="progress-bar-wrap">
+                  <div class="progress-bar" data-width="22" style="width:0%; background: linear-gradient(90deg,var(--danger),#e57373)"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div style="display:flex;flex-direction:column;gap:24px">
+            <!-- Announcements -->
+            <div class="card">
+              <div class="card-header">📢 Recent Announcements</div>
+              <div class="card-body" style="padding:16px">
+                <div class="announcement-item">
+                  <div class="announcement-title">Mid-Term Exam: May 5th</div>
+                  <div class="announcement-body">CS101 mid-term exams start May 5. Review chapters 1–6.</div>
+                  <div class="announcement-meta">Dr. Ayesha Khan · 2 days ago</div>
+                </div>
+                <div class="announcement-item info">
+                  <div class="announcement-title">Assignment 3 Released</div>
+                  <div class="announcement-body">DSA Assignment 3 is now live. Deadline: April 28.</div>
+                  <div class="announcement-meta">Prof. Bilal Raza · 3 days ago</div>
+                </div>
+                <div class="announcement-item danger">
+                  <div class="announcement-title">Physics Lab Rescheduled</div>
+                  <div class="announcement-body">Friday lab session moved to Saturday 10 AM.</div>
+                  <div class="announcement-meta">Dr. Omar Farooq · 5 days ago</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Upcoming Deadlines -->
+            <div class="card">
+              <div class="card-header">⏰ Upcoming Deadlines</div>
+              <div class="card-body" style="padding:16px">
+                <div class="deadline-item">
+                  <div class="deadline-dot danger"></div>
+                  <div class="deadline-body">
+                    <div class="deadline-name">DSA Assignment 3</div>
+                    <div class="deadline-date">Due: April 28, 2026</div>
+                  </div>
+                  <span class="badge badge-danger">5 days</span>
+                </div>
+                <div class="deadline-item">
+                  <div class="deadline-dot warning"></div>
+                  <div class="deadline-body">
+                    <div class="deadline-name">Physics Lab Report</div>
+                    <div class="deadline-date">Due: May 1, 2026</div>
+                  </div>
+                  <span class="badge badge-accent">8 days</span>
+                </div>
+                <div class="deadline-item">
+                  <div class="deadline-dot info"></div>
+                  <div class="deadline-body">
+                    <div class="deadline-name">Web Dev Project</div>
+                    <div class="deadline-date">Due: May 10, 2026</div>
+                  </div>
+                  <span class="badge badge-info">17 days</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Courses Row -->
+        <div class="mt-8">
+          <div class="flex items-center justify-between mb-4">
+            <h3 style="font-size:1.1rem">Continue Learning</h3>
+            <a href="my-courses.html" class="btn btn-outline btn-sm">View All</a>
+          </div>
+          <div class="continue-grid">
+            <div class="continue-card" onclick="window.location='lesson.html'">
+              <div class="continue-thumb" style="background:linear-gradient(135deg,#1a3c5e,#2a5a8c)">💻</div>
+              <div class="continue-body">
+                <div class="continue-title">Intro to CS — Lesson 8</div>
+                <div class="continue-sub">Loops & Iteration</div>
+                <div class="continue-progress">
+                  <div class="progress-bar-wrap" style="margin-bottom:6px">
+                    <div class="progress-bar success" data-width="78" style="width:0%"></div>
+                  </div>
+                  <span style="font-size:0.75rem;color:var(--text-muted)">78% complete</span>
+                </div>
+              </div>
+              <a href="lesson.html" class="btn btn-primary btn-sm" style="margin-left:auto;flex-shrink:0">▶ Resume</a>
+            </div>
+            <div class="continue-card" onclick="window.location='lesson.html'">
+              <div class="continue-thumb" style="background:linear-gradient(135deg,#7b2d8b,#a040c0)">📊</div>
+              <div class="continue-body">
+                <div class="continue-title">Data Structures — Lesson 4</div>
+                <div class="continue-sub">Binary Search Trees</div>
+                <div class="continue-progress">
+                  <div class="progress-bar-wrap" style="margin-bottom:6px">
+                    <div class="progress-bar" data-width="55" style="width:0%"></div>
+                  </div>
+                  <span style="font-size:0.75rem;color:var(--text-muted)">55% complete</span>
+                </div>
+              </div>
+              <a href="lesson.html" class="btn btn-primary btn-sm" style="margin-left:auto;flex-shrink:0">▶ Resume</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">Edu<span>Alvoria</span></div>
+          <p>Empowering students and educators through technology-driven learning experiences.</p>
+          <div class="footer-social">
+            <a href="#">📘</a>
+            <a href="#">🐦</a>
+            <a href="#">💼</a>
+            <a href="#">📸</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Platform</h5>
+          <ul>
+            <li><a href="login.html">Student Login</a></li>
+            <li><a href="register.html">Register</a></li>
+            <li><a href="dashboard-student.html">Dashboard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <ul>
+            <li>📞 +92 331 2340098</li>
+            <li>✉️ info@thealvoria.com</li>
+            <li>🌐 thealvoria.com</li>
+            <li>📍 Karachi, Pakistan</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 EduAlvoria by The Alvoria. All rights reserved.</p>
+        <p>Designed with ❤️ for learners</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    document.querySelector('.menu-toggle').addEventListener('click', () => {
+      document.querySelector('.sidebar').classList.toggle('open');
+      document.querySelector('.sidebar-overlay').classList.toggle('active');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+ 
+ :root {
+  /* Color Palette */
+  --primary: #1a3c5e;
+  --primary-dark: #0f2540;
+  --primary-light: #2a5a8c;
+  --accent: #e8a020;
+  --accent-light: #f5bc50;
+  --success: #2ecc71;
+  --danger: #e74c3c;
+  --warning: #f39c12;
+  --info: #3498db;
+
+  /* Neutral */
+  --white: #ffffff;
+  --bg: #f4f6f9;
+  --bg-card: #ffffff;
+  --border: #e0e6ed;
+  --text-primary: #1a2535;
+  --text-secondary: #5a6a7a;
+  --text-muted: #9aabb8;
+
+  /* Sidebar */
+  --sidebar-bg: #0f2540;
+  --sidebar-text: #c8d8e8;
+  --sidebar-active: #e8a020;
+  --sidebar-width: 260px;
+
+  /* Spacing */
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 18px;
+  --shadow: 0 4px 20px rgba(26,60,94,0.10);
+  --shadow-md: 0 8px 32px rgba(26,60,94,0.15);
+  --shadow-lg: 0 16px 48px rgba(26,60,94,0.20);
+
+  /* Typography */
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+}.contact-layout {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; padding: 90px 5%; min-height: calc(100vh - 72px);
+  }
+  .contact-info h2 {
+    font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 900;
+    color: var(--white); margin-bottom: 20px; line-height: 1.15;
+  }
+  .contact-info p { color: var(--muted); font-size: 1.05rem; line-height: 1.75; margin-bottom: 40px; }
+  .contact-items { display: flex; flex-direction: column; gap: 20px; }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 18px;
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 16px; padding: 22px;
+    transition: border-color .2s;
+  }
+  .contact-item:hover { border-color: rgba(232,197,71,0.3); }
+  .contact-item-icon {
+    width: 46px; height: 46px; border-radius: 12px; flex-shrink: 0;
+    background: rgba(232,197,71,0.1); display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+  }
+  .contact-item-label { font-size: .8rem; color: var(--muted); font-weight: 600; letter-spacing: .5px; text-transform: uppercase; margin-bottom: 4px; }
+  .contact-item-val { color: var(--white); font-weight: 500; }
+
+  /* Form */
+  .contact-form-wrap {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 24px; padding: 44px;
+  }
+  .contact-form-wrap h3 {
+    font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700;
+    color: var(--white); margin-bottom: 32px;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-size: .85rem; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; background: rgba(255,255,255,0.04); border: 1.5px solid var(--border);
+    border-radius: 12px; padding: 13px 16px; color: var(--white);
+    font-family: 'DM Sans', sans-serif; font-size: .95rem;
+    transition: border-color .2s, box-shadow .2s; outline: none;
+  }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(138,154,176,0.6); }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--accent); box-shadow: 0 0 0 3px rgba(232,197,71,0.1);
+  }
+  .form-group select { appearance: none; cursor: pointer; }
+  .form-group textarea { resize: vertical; min-height: 130px; }
+  .btn-submit {
+    width: 100%; background: var(--accent); color: var(--navy);
+    font-weight: 700; font-size: 1rem; padding: 15px;
+    border-radius: 12px; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; transition: all .25s;
+    margin-top: 4px;
+  }
+  .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(232,197,71,0.35); }
+  .form-success {
+    display: none; text-align: center; padding: 40px 20px;
+  }
+  .form-success .check { font-size: 3.5rem; margin-bottom: 16px; }
+  .form-success h4 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--white); margin-bottom: 10px; }
+  .form-success p { color: var(--muted); }

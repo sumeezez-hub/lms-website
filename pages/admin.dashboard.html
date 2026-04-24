@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — EduVerse LMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+ 
+   <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/home.css">
+  <link rel="stylesheet" href="/css/admin.css" />
+  <script src="/js/script.js"></script>
+</head>
+<style>
+    /* Make full page flexible */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Main wrapper should grow */
+.main-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Page content should expand */
+.page-content {
+  flex: 1;
+}
+/* .footer {
+  margin-top: auto;
+} */
+</style>
+<body>
+
+ <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <div class="navbar-logo-text">Edu<span>Alvoria</span></div>
+    </div>
+ <ul class="navbar-nav">
+      <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About</a></li>
+          <li><a href="announcment.html">Announcements</a></li>
+
+      <li><a href="courses.html">Courses</a></li>
+           <li><a href="course-detail.html" class="active">Courses Details</a></li>
+    
+   
+       <li><a href="dashboard-student.html">Student-Dashboard</a></li>
+        <li><a href="admin.dashboard.html">Admin Dashboard</a></li>
+    <li><a href="contact.html">Contact</a></li></ul> 
+    <div class="navbar-actions">
+      <a href="login.html" class="btn btn-outline-white btn-sm">Login</a>
+      <a href="register.html" class="btn btn-accent btn-sm">Register</a>
+    </div>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+  <div class="mobile-nav">
+    <a href="index.html">Home</a>
+    <a href="courses.html">Courses</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="login.html">Login</a>
+    <a href="register.html">Register</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-wrapper">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+      <div class="topbar-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" placeholder="Search students, courses, teachers…" />
+      </div>
+
+      <div class="topbar-right">
+        <button class="topbar-btn notif-btn" id="notifBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M22 17H2a3 3 0 0 0 3-3V9a7 7 0 0 1 14 0v5a3 3 0 0 0 3 3z"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span class="notif-dot"></span>
+        </button>
+        <div class="topbar-avatar">A</div>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <main class="page-content">
+
+      <!-- ===== DASHBOARD PAGE ===== -->
+      <div class="page active" id="page-dashboard">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Dashboard</h1>
+            <p class="page-subtitle">Welcome back, Admin. Here's what's happening today.</p>
+          </div>
+          <div class="page-header-actions">
+            <span class="date-badge" id="currentDate"></span>
+          </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+          <div class="stat-card" style="--accent: #6c63ff">
+            <div class="stat-icon" style="background: rgba(108,99,255,0.12); color:#6c63ff">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Total Students</span>
+              <span class="stat-value" data-count="248">0</span>
+              <span class="stat-change positive">↑ 12 this week</span>
+            </div>
+            <div class="stat-chart">
+              <div class="sparkline" data-values="40,55,45,60,70,65,80"></div>
+            </div>
+          </div>
+
+          <div class="stat-card" style="--accent: #f59e0b">
+            <div class="stat-icon" style="background: rgba(245,158,11,0.12); color:#f59e0b">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Total Teachers</span>
+              <span class="stat-value" data-count="32">0</span>
+              <span class="stat-change positive">↑ 2 this month</span>
+            </div>
+            <div class="stat-chart">
+              <div class="sparkline" data-values="20,25,22,28,30,29,32"></div>
+            </div>
+          </div>
+
+          <div class="stat-card" style="--accent: #10b981">
+            <div class="stat-icon" style="background: rgba(16,185,129,0.12); color:#10b981">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Total Courses</span>
+              <span class="stat-value" data-count="18">0</span>
+              <span class="stat-change positive">↑ 3 new</span>
+            </div>
+            <div class="stat-chart">
+              <div class="sparkline" data-values="10,12,11,14,15,16,18"></div>
+            </div>
+          </div>
+
+          <div class="stat-card" style="--accent: #ef4444">
+            <div class="stat-icon" style="background: rgba(239,68,68,0.12); color:#ef4444">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Active Enrollments</span>
+              <span class="stat-value" data-count="524">0</span>
+              <span class="stat-change positive">↑ 5.2% rate</span>
+            </div>
+            <div class="stat-chart">
+              <div class="sparkline" data-values="300,380,420,390,460,500,524"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="charts-row">
+          <div class="card chart-card wide">
+            <div class="card-header">
+              <h3 class="card-title">Enrollment Overview</h3>
+              <div class="chart-tabs">
+                <button class="chart-tab active">Monthly</button>
+                <button class="chart-tab">Weekly</button>
+              </div>
+            </div>
+            <div class="bar-chart-container">
+              <canvas id="enrollmentChart"></canvas>
+            </div>
+          </div>
+
+          <div class="card chart-card narrow">
+            <div class="card-header">
+              <h3 class="card-title">Course Distribution</h3>
+            </div>
+            <div class="donut-container">
+              <canvas id="donutChart"></canvas>
+              <div class="donut-legend" id="donutLegend"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Row -->
+        <div class="bottom-row">
+          <!-- Recent Students -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Recent Registrations</h3>
+              <button class="view-all-btn" data-target="students">View All</button>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Department</th>
+                  <th>Status</th>
+                  <th>Joined</th>
+                </tr>
+              </thead>
+              <tbody id="recentStudentsBody">
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Quick Actions + Announcements -->
+          <div class="side-cards">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Quick Actions</h3>
+              </div>
+              <div class="quick-actions">
+                <button class="qa-btn" data-target="students">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                  Add Student
+                </button>
+                <button class="qa-btn" data-target="teachers">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                  Add Teacher
+                </button>
+                <button class="qa-btn" data-target="courses">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                  Add Course
+                </button>
+                <button class="qa-btn" data-target="announcements">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                  Post Notice
+                </button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Recent Notices</h3>
+              </div>
+              <div class="notice-list" id="noticeList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== STUDENTS PAGE ===== -->
+      <div class="page" id="page-students">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Students</h1>
+            <p class="page-subtitle">Manage all registered students.</p>
+          </div>
+          <button class="primary-btn" id="addStudentBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Student
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="table-toolbar">
+            <div class="table-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              <input type="text" placeholder="Search students…" id="studentSearchInput" />
+            </div>
+            <div class="table-filters">
+              <select class="filter-select" id="deptFilter">
+                <option value="">All Departments</option>
+                <option>Computer Science</option>
+                <option>Business Admin</option>
+                <option>Engineering</option>
+                <option>Mathematics</option>
+              </select>
+              <select class="filter-select" id="statusFilter">
+                <option value="">All Status</option>
+                <option>Active</option>
+                <option>Inactive</option>
+              </select>
+            </div>
+          </div>
+
+          <table class="data-table full-table">
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>ID</th>
+                <th>Department</th>
+                <th>Semester</th>
+                <th>Enrolled Courses</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="studentsTableBody"></tbody>
+          </table>
+          <div class="pagination" id="studentPagination"></div>
+        </div>
+      </div>
+
+      <!-- ===== TEACHERS PAGE ===== -->
+      <div class="page" id="page-teachers">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Teachers</h1>
+            <p class="page-subtitle">Manage faculty and instructors.</p>
+          </div>
+          <button class="primary-btn" id="addTeacherBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Teacher
+          </button>
+        </div>
+
+        <div class="teachers-grid" id="teachersGrid"></div>
+      </div>
+
+      <!-- ===== COURSES PAGE ===== -->
+      <div class="page" id="page-courses">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Courses</h1>
+            <p class="page-subtitle">Manage all available courses.</p>
+          </div>
+          <button class="primary-btn" id="addCourseBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Course
+          </button>
+        </div>
+
+        <div class="courses-grid" id="coursesGrid"></div>
+      </div>
+
+      <!-- ===== ANNOUNCEMENTS PAGE ===== -->
+      <div class="page" id="page-announcements">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Announcements</h1>
+            <p class="page-subtitle">Post and manage notices for students and staff.</p>
+          </div>
+          <button class="primary-btn" id="addAnnouncementBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            New Announcement
+          </button>
+        </div>
+
+        <div class="announcements-list" id="announcementsList"></div>
+      </div>
+
+      <!-- ===== PROFILE PAGE ===== -->
+      <div class="page" id="page-profile">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Profile</h1>
+            <p class="page-subtitle">Manage your admin account settings.</p>
+          </div>
+        </div>
+
+        <div class="profile-layout">
+          <div class="profile-card card">
+            <div class="profile-avatar-section">
+              <div class="profile-avatar-large">A</div>
+              <button class="change-photo-btn">Change Photo</button>
+            </div>
+            <div class="profile-meta">
+              <h2 class="profile-name">Admin User</h2>
+              <span class="profile-role-badge">Administrator</span>
+              <p class="profile-email">admin@eduverse.com</p>
+              <div class="profile-stats">
+                <div class="pstat"><span>248</span><label>Students</label></div>
+                <div class="pstat"><span>32</span><label>Teachers</label></div>
+                <div class="pstat"><span>18</span><label>Courses</label></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-forms">
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Update Profile</h3></div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Full Name</label>
+                  <input type="text" value="Admin User" class="form-input" />
+                </div>
+                <div class="form-group">
+                  <label>Email</label>
+                  <input type="email" value="admin@eduverse.com" class="form-input" />
+                </div>
+                <div class="form-group">
+                  <label>Phone</label>
+                  <input type="tel" value="+92 331 2340098" class="form-input" />
+                </div>
+                <div class="form-group">
+                  <label>Role</label>
+                  <input type="text" value="Administrator" class="form-input" readonly />
+                </div>
+              </div>
+              <button class="primary-btn mt-16">Save Changes</button>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Change Password</h3></div>
+              <div class="form-grid single">
+                <div class="form-group">
+                  <label>Current Password</label>
+                  <input type="password" placeholder="••••••••" class="form-input" />
+                </div>
+                <div class="form-group">
+                  <label>New Password</label>
+                  <input type="password" placeholder="••••••••" class="form-input" />
+                </div>
+                <div class="form-group">
+                  <label>Confirm New Password</label>
+                  <input type="password" placeholder="••••••••" class="form-input" />
+                </div>
+              </div>
+              <button class="primary-btn mt-16">Update Password</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Modal Overlay -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">Modal</h3>
+        <button class="modal-close" id="modalClose">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+  
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">Edu<span>Alvoria</span></div>
+          <p>Empowering students and educators through technology-driven learning experiences.</p>
+          <div class="footer-social">
+            <a href="#">📘</a>
+            <a href="#">🐦</a>
+            <a href="#">💼</a>
+            <a href="#">📸</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Platform</h5>
+          <ul>
+            <li><a href="login.html">Student Login</a></li>
+            <li><a href="register.html">Register</a></li>
+            <li><a href="dashboard-student.html">Dashboard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <ul>
+            <li>📞 +92 331 2340098</li>
+            <li>✉️ info@thealvoria.com</li>
+            <li>🌐 thealvoria.com</li>
+            <li>📍 Karachi, Pakistan</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 EduAlvoria by The Alvoria. All rights reserved.</p>
+        <p>Designed with ❤️ for learners</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register — EduAlvoria LMS</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+  <div class="auth-wrapper">
+    <div class="auth-left">
+      <div class="auth-left-content">
+        <a href="index.html" class="auth-back">← Back to Home</a>
+        <div class="auth-brand">Edu<span>Alvoria</span></div>
+        <h2>Join 1,200+<br/>Learners Today!</h2>
+        <p>Create your account and start your academic journey. Access world-class courses and connect with the best teachers.</p>
+        <div class="auth-features">
+          <div class="auth-feature"><span>✅</span> Free course browsing</div>
+          <div class="auth-feature"><span>📱</span> Access on any device</div>
+          <div class="auth-feature"><span>🎓</span> Learn from expert teachers</div>
+          <div class="auth-feature"><span>📊</span> Track your progress</div>
+        </div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-card" style="max-width:500px">
+        <div class="step-indicator">
+          <div class="step-dot active" id="step1">1</div>
+          <div class="step-line" id="line1"></div>
+          <div class="step-dot" id="step2">2</div>
+          <div class="step-line" id="line2"></div>
+          <div class="step-dot" id="step3">3</div>
+        </div>
+        <div class="auth-card-header">
+          <h3>Create Account</h3>
+          <p>Fill in your details to get started</p>
+        </div>
+
+        <!-- Step 1: Role -->
+        <div id="formStep1">
+          <p style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:16px;font-weight:500">Select your role:</p>
+          <div class="role-select-grid">
+            <div class="role-card selected" id="roleStudent" onclick="selectRole('student')">
+              <div class="role-card-icon">👨‍🎓</div>
+              <h5>Student</h5>
+              <p>Enroll in courses & track progress</p>
+            </div>
+            <div class="role-card" id="roleTeacher" onclick="selectRole('teacher')">
+              <div class="role-card-icon">👨‍🏫</div>
+              <h5>Teacher</h5>
+              <p>Upload materials & manage students</p>
+            </div>
+          </div>
+          <div class="form-group mt-4">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-control" id="fullName" placeholder="Ahmad Ali Khan"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-control" id="regEmail" placeholder="ahmad@university.edu"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label" id="idLabel">Student ID</label>
+            <input type="text" class="form-control" id="userID" placeholder="e.g. STU-2024-001"/>
+          </div>
+          <button class="btn btn-primary w-full" onclick="goStep(2)">Continue →</button>
+        </div>
+
+        <!-- Step 2: Password -->
+        <div id="formStep2" style="display:none">
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <div class="input-icon-wrap">
+              <input type="password" class="form-control" id="regPass" placeholder="Create a strong password" oninput="checkStrength(this.value)"/>
+              <button class="input-icon-btn" onclick="togglePassword('regPass',this)">👁</button>
+            </div>
+            <div class="password-strength mt-4">
+              <div class="strength-bar">
+                <div class="strength-seg" id="seg1"></div>
+                <div class="strength-seg" id="seg2"></div>
+                <div class="strength-seg" id="seg3"></div>
+                <div class="strength-seg" id="seg4"></div>
+              </div>
+              <span class="strength-text" id="strengthLabel">Enter a password</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Confirm Password</label>
+            <div class="input-icon-wrap">
+              <input type="password" class="form-control" id="confirmPass" placeholder="Repeat your password"/>
+              <button class="input-icon-btn" onclick="togglePassword('confirmPass',this)">👁</button>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px">
+            <button class="btn btn-outline" onclick="goStep(1)" style="flex:1">← Back</button>
+            <button class="btn btn-primary" onclick="goStep(3)" style="flex:2">Continue →</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Review -->
+        <div id="formStep3" style="display:none">
+          <div class="review-box" id="reviewBox" style="background:var(--bg);border-radius:var(--radius-sm);padding:20px;margin-bottom:24px;"></div>
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="terms"/>
+              <span>I agree to the <a href="#" style="color:var(--primary-light)">Terms of Service</a> and <a href="#" style="color:var(--primary-light)">Privacy Policy</a></span>
+            </label>
+          </div>
+          <div style="display:flex;gap:12px">
+            <button class="btn btn-outline" onclick="goStep(2)" style="flex:1">← Back</button>
+            <button class="btn btn-accent" onclick="handleRegister()" style="flex:2">Create Account 🎉</button>
+          </div>
+        </div>
+
+        <p class="auth-switch">Already have an account? <a href="login.html">Sign in</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script>
+    let selectedRole = 'student';
+
+    function selectRole(role) {
+      selectedRole = role;
+      document.getElementById('roleStudent').classList.toggle('selected', role==='student');
+      document.getElementById('roleTeacher').classList.toggle('selected', role==='teacher');
+      document.getElementById('idLabel').textContent = role==='teacher' ? 'Teacher ID' : 'Student ID';
+      document.getElementById('userID').placeholder = role==='teacher' ? 'e.g. TCH-2024-001' : 'e.g. STU-2024-001';
+    }
+
+    function goStep(n) {
+      if (n===2) {
+        if (!document.getElementById('fullName').value || !document.getElementById('regEmail').value) {
+          showToast('Please fill in all fields','danger'); return;
+        }
+      }
+      if (n===3) {
+        const p = document.getElementById('regPass').value;
+        const c = document.getElementById('confirmPass').value;
+        if (!p || p.length<6) { showToast('Password must be at least 6 characters','danger'); return; }
+        if (p!==c) { showToast('Passwords do not match','danger'); return; }
+        buildReview();
+      }
+      [1,2,3].forEach(i => {
+        document.getElementById('formStep'+i).style.display = i===n?'block':'none';
+        const dot = document.getElementById('step'+i);
+        if (i<n) { dot.className='step-dot done'; dot.textContent='✓'; }
+        else if (i===n) { dot.className='step-dot active'; dot.textContent=i; }
+        else { dot.className='step-dot'; dot.textContent=i; }
+        if (i<3) document.getElementById('line'+i).className='step-line'+(i<n?' done':'');
+      });
+    }
+
+    function buildReview() {
+      document.getElementById('reviewBox').innerHTML = `
+        <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:12px;font-weight:600;text-transform:uppercase;letter-spacing:1px">Review your details</p>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between;font-size:0.85rem"><span style="color:var(--text-muted)">Role</span><strong>${selectedRole.charAt(0).toUpperCase()+selectedRole.slice(1)}</strong></div>
+          <div style="display:flex;justify-content:space-between;font-size:0.85rem"><span style="color:var(--text-muted)">Name</span><strong>${document.getElementById('fullName').value}</strong></div>
+          <div style="display:flex;justify-content:space-between;font-size:0.85rem"><span style="color:var(--text-muted)">Email</span><strong>${document.getElementById('regEmail').value}</strong></div>
+          <div style="display:flex;justify-content:space-between;font-size:0.85rem"><span style="color:var(--text-muted)">ID</span><strong>${document.getElementById('userID').value || 'Not provided'}</strong></div>
+        </div>
+      `;
+    }
+
+    function checkStrength(val) {
+      const segs = [1,2,3,4].map(i=>document.getElementById('seg'+i));
+      const colors = ['#e74c3c','#e67e22','#f1c40f','#2ecc71'];
+      const labels = ['Too weak','Weak','Good','Strong'];
+      let score = 0;
+      if (val.length>=8) score++;
+      if (/[A-Z]/.test(val)) score++;
+      if (/[0-9]/.test(val)) score++;
+      if (/[^A-Za-z0-9]/.test(val)) score++;
+      segs.forEach((s,i)=>{ s.style.background = i<score ? colors[Math.max(score-1,0)] : 'var(--border)'; });
+      document.getElementById('strengthLabel').textContent = score ? labels[score-1] : 'Enter a password';
+      document.getElementById('strengthLabel').style.color = score ? colors[score-1] : 'var(--text-muted)';
+    }
+
+    function togglePassword(id,btn) {
+      const input = document.getElementById(id);
+      input.type = input.type==='password'?'text':'password';
+      btn.textContent = input.type==='password'?'👁':'🙈';
+    }
+
+    function handleRegister() {
+      if (!document.getElementById('terms').checked) {
+        showToast('Please accept terms and conditions','danger'); return;
+      }
+      showToast('Creating your account...','info');
+      setTimeout(()=>{ window.location.href='login.html'; },1500);
+    }
+  </script>
+</body>
+</html>

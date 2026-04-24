@@ -1,0 +1,16 @@
+{
+	"folders": [
+		{
+			"path": "../../Desktop/sumeezez folder/LMS"
+		},
+		{
+			"path": "../lms (1)/Assets"
+		},
+		{
+			"path": "../lms (1)/html"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "LMS"
+	}
+}

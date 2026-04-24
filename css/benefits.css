@@ -1,0 +1,18 @@
+ .benefits-section { padding: 90px 5%; }
+  .benefits-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; margin-top: 50px; }
+  .benefit-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 20px; padding: 36px 28px; text-align: center;
+    transition: transform .2s, border-color .2s;
+    position: relative; overflow: hidden;
+  }
+  .benefit-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at top, rgba(232,197,71,0.05) 0%, transparent 70%);
+    opacity: 0; transition: opacity .3s;
+  }
+  .benefit-card:hover { transform: translateY(-4px); border-color: rgba(232,197,71,0.3); }
+  .benefit-card:hover::before { opacity: 1; }
+  .benefit-icon { font-size: 2.5rem; margin-bottom: 18px; }
+  .benefit-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--white); margin-bottom: 12px; }
+  .benefit-desc { color: var(--muted); font-size: .9rem; line-height: 1.7; }

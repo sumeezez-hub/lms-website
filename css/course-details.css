@@ -1,0 +1,68 @@
+ :root {
+  /* Color Palette */
+  --primary: #1a3c5e;
+  --primary-dark: #0f2540;
+  --primary-light: #2a5a8c;
+  --accent: #e8a020;
+  --accent-light: #f5bc50;
+  --success: #2ecc71;
+  --danger: #e74c3c;
+  --warning: #f39c12;
+  --info: #3498db;
+
+  /* Neutral */
+  --white: #ffffff;
+  --bg: #f4f6f9;
+  --bg-card: #ffffff;
+  --border: #e0e6ed;
+  --text-primary: #1a2535;
+  --text-secondary: #5a6a7a;
+  --text-muted: #9aabb8;
+
+  /* Sidebar */
+  --sidebar-bg: #0f2540;
+  --sidebar-text: #c8d8e8;
+  --sidebar-active: #e8a020;
+  --sidebar-width: 260px;
+
+  /* Spacing */
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 18px;
+  --shadow: 0 4px 20px rgba(26,60,94,0.10);
+  --shadow-md: 0 8px 32px rgba(26,60,94,0.15);
+  --shadow-lg: 0 16px 48px rgba(26,60,94,0.20);
+
+  /* Typography */
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+ body { padding-top: 72px; background: var(--bg); }
+    .course-hero {
+      background: linear-gradient(135deg, #0f2540 0%, #1a3c5e 100%);
+      padding: 50px 5%;
+    }
+    .course-hero-inner { max-width: 1200px; margin: 0 auto; display: flex; gap: 40px; align-items: center; }
+    .course-hero-content { flex: 1; }
+    .course-hero-content h1 { color: white; margin-bottom: 12px; }
+    .course-hero-content p { color: rgba(255,255,255,0.7); font-size: 1rem; margin-bottom: 20px; max-width: 600px; line-height: 1.7; }
+    .course-meta-row { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; }
+    .course-meta-item { display: flex; align-items: center; gap: 7px; color: rgba(255,255,255,0.65); font-size: 0.85rem; }
+    .course-hero-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      width: 300px;
+      flex-shrink: 0;
+    }
+    .course-price { font-size: 1.6rem; font-weight: 700; color: var(--text-primary); margin-bottom: 16px; }
+    .course-page-body { max-width: 1200px; margin: 0 auto; padding: 40px 5%; display: grid; grid-template-columns: 1fr 300px; gap: 32px; }
+    .course-includes { margin-top: 20px; }
+    .include-item { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: var(--text-secondary); padding: 8px 0; border-bottom: 1px solid var(--border); }
+    .include-item:last-child { border-bottom: none; }
+    @media(max-width:900px) {
+      .course-hero-inner { flex-direction: column; }
+      .course-hero-card { width: 100%; }
+      .course-page-body { grid-template-columns: 1fr; }
+    }

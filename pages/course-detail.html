@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Course Detail — EduAlvoria LMS</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/home.css"/>
+  <link rel="stylesheet" href="../css/dashboard.css"/>
+  <link rel="stylesheet" href="../css/course-details.css"/>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-brand"><div class="navbar-logo-text">Edu<span>Alvoria</span></div></div>
+ <ul class="navbar-nav">
+      <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About</a></li>
+          <li><a href="announcment.html">Announcements</a></li>
+
+      <li><a href="courses.html">Courses</a></li>
+           <li><a href="course-detail.html" class="active">Courses Details</a></li>
+    
+   
+       <li><a href="dashboard-student.html">Student-Dashboard</a></li>
+        <li><a href="admin.dashboard.html">Admin Dashboard</a></li>
+    <li><a href="contact.html">Contact</a></li></ul> 
+    <div class="navbar-actions">
+      <a href="login.html" class="btn btn-outline-white btn-sm">Login</a>
+      <a href="register.html" class="btn btn-accent btn-sm">Register</a>
+    </div>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+
+  <!-- Course Hero -->
+  <div class="course-hero">
+    <div class="course-hero-inner">
+      <div class="course-hero-content">
+        <div style="margin-bottom:12px"><span class="badge badge-accent">CS201</span> <span class="badge" style="background:rgba(255,255,255,0.1);color:white;margin-left:6px">Intermediate</span></div>
+        <h1>Data Structures & Algorithms</h1>
+        <p>Master the core building blocks of computer science. Learn arrays, linked lists, stacks, queues, trees, graphs, and sorting algorithms — with real coding practice and assignments.</p>
+        <div class="course-meta-row">
+          <div class="course-meta-item">👤 Prof. Bilal Raza</div>
+          <div class="course-meta-item">📅 Semester 2</div>
+          <div class="course-meta-item">🏛️ CS & Engineering</div>
+          <div class="course-meta-item">⏱️ 12 Weeks</div>
+          <div class="course-meta-item">👨‍🎓 248 Students</div>
+        </div>
+        <a href="lesson.html" class="btn btn-accent">▶ Start Learning</a>
+      </div>
+      <div class="course-hero-card">
+        <div style="font-size:3rem;text-align:center;margin-bottom:16px">📊</div>
+        <div class="course-price">Free Enrollment</div>
+        <button class="btn btn-primary w-full" onclick="showToast('Enrolled successfully! 🎉','success');this.textContent='✓ Enrolled';this.style.background='var(--success)'">Enroll Now</button>
+        <div class="course-includes">
+          <p style="font-size:0.78rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);margin-bottom:8px">This course includes:</p>
+          <div class="include-item">🎥 40+ Video Lectures</div>
+          <div class="include-item">📄 Downloadable PDFs & Notes</div>
+          <div class="include-item">📋 6 Graded Assignments</div>
+          <div class="include-item">📊 Progress Tracking</div>
+          <div class="include-item">📢 Teacher Announcements</div>
+          <div class="include-item">♾️ Lifetime Access</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Course Body -->
+  <div class="course-page-body">
+    <div>
+      <!-- Overview -->
+      <div class="card mb-6" style="margin-bottom:24px">
+        <div class="card-header">📖 Course Overview</div>
+        <div class="card-body">
+          <p style="line-height:1.8;color:var(--text-secondary)">
+            Data Structures and Algorithms is one of the most critical courses in computer science. This course teaches you how to organize and process data efficiently, solving problems that scale to millions of users. You'll learn to analyze algorithm complexity, choose the right data structure for the job, and implement solutions in code.
+          </p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px">
+            <div>
+              <h4 style="font-size:0.88rem;margin-bottom:10px">What You'll Learn</h4>
+              <ul style="list-style:none;font-size:0.85rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:7px">
+                <li>✅ Arrays, Stacks, Queues, Linked Lists</li>
+                <li>✅ Trees: BST, AVL, Heaps</li>
+                <li>✅ Graphs: BFS, DFS, Dijkstra</li>
+                <li>✅ Sorting: QuickSort, MergeSort</li>
+                <li>✅ Big-O Notation & Complexity</li>
+                <li>✅ Dynamic Programming basics</li>
+              </ul>
+            </div>
+            <div>
+              <h4 style="font-size:0.88rem;margin-bottom:10px">Prerequisites</h4>
+              <ul style="list-style:none;font-size:0.85rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:7px">
+                <li>📌 Intro to Programming (CS101)</li>
+                <li>📌 Basic Python or C++ knowledge</li>
+                <li>📌 Fundamental Math skills</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modules -->
+      <div class="card">
+        <div class="card-header">
+          📚 Course Modules
+          <span style="font-size:0.8rem;color:var(--text-muted)">8 modules · 40 lessons</span>
+        </div>
+        <div class="card-body">
+          <div id="modulesContainer"></div>
+        </div>
+      </div>
+
+      <!-- Materials -->
+      <div class="card" style="margin-top:24px">
+        <div class="card-header">📁 Course Materials</div>
+        <div class="card-body">
+          <div class="material-item">
+            <div class="material-icon">📄</div>
+            <div style="flex:1"><div class="material-name">DSA Complete Notes — All Modules</div><div class="material-sub">PDF · 2.4 MB</div></div>
+            <button class="btn btn-outline btn-sm" onclick="showToast('Downloading...','info')">⬇ Download</button>
+          </div>
+          <div class="material-item">
+            <div class="material-icon">📊</div>
+            <div style="flex:1"><div class="material-name">Lecture Slides — Week 1 to 6</div><div class="material-sub">PPT · 1.8 MB</div></div>
+            <button class="btn btn-outline btn-sm" onclick="showToast('Downloading...','info')">⬇ Download</button>
+          </div>
+          <div class="material-item">
+            <div class="material-icon">💻</div>
+            <div style="flex:1"><div class="material-name">Code Examples Repository</div><div class="material-sub">ZIP · 850 KB</div></div>
+            <button class="btn btn-outline btn-sm" onclick="showToast('Downloading...','info')">⬇ Download</button>
+          </div>
+          <div class="material-item">
+            <div class="material-icon">📋</div>
+            <div style="flex:1"><div class="material-name">Practice Problems Set</div><div class="material-sub">PDF · 600 KB</div></div>
+            <button class="btn btn-outline btn-sm" onclick="showToast('Downloading...','info')">⬇ Download</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div>
+      <div class="card" style="position:sticky;top:20px">
+        <div class="card-header">👨‍🏫 About the Instructor</div>
+        <div class="card-body" style="text-align:center">
+          <div style="width:70px;height:70px;border-radius:50%;background:var(--primary);color:white;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:700;margin:0 auto 12px">BR</div>
+          <h4>Prof. Bilal Raza</h4>
+          <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:14px">Senior Lecturer, CS Dept.</p>
+          <p style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:16px">12+ years of teaching experience in algorithms and software engineering. Former engineer at a leading tech company.</p>
+          <div style="display:flex;justify-content:center;gap:16px;font-size:0.8rem;color:var(--text-muted)">
+            <div style="text-align:center"><strong style="color:var(--text-primary);display:block">1.2K</strong>Students</div>
+            <div style="text-align:center"><strong style="color:var(--text-primary);display:block">8</strong>Courses</div>
+            <div style="text-align:center"><strong style="color:var(--text-primary);display:block">4.8★</strong>Rating</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/main.js"></script>
+  <script>
+    const modules = [
+      { title: 'Module 1: Introduction & Complexity', lessons: ['Lesson 1: What are Data Structures?','Lesson 2: Algorithm Complexity & Big-O','Lesson 3: Space vs Time Tradeoff'], done: [0,1] },
+      { title: 'Module 2: Arrays & Strings', lessons: ['Lesson 1: Arrays in Depth','Lesson 2: Multi-Dimensional Arrays','Lesson 3: String Manipulation'], done: [0] },
+      { title: 'Module 3: Linked Lists', lessons: ['Lesson 1: Singly Linked List','Lesson 2: Doubly Linked List','Lesson 3: Circular Linked List'], done: [] },
+      { title: 'Module 4: Stacks & Queues', lessons: ['Lesson 1: Stack Implementation','Lesson 2: Queue & Deque','Lesson 3: Priority Queue'], done: [] },
+      { title: 'Module 5: Trees', lessons: ['Lesson 1: Binary Trees','Lesson 2: BST Operations','Lesson 3: AVL Trees & Balancing','Lesson 4: Heaps'], done: [] },
+      { title: 'Module 6: Graphs', lessons: ['Lesson 1: Graph Representations','Lesson 2: BFS & DFS','Lesson 3: Shortest Path Algorithms'], done: [] },
+      { title: 'Module 7: Sorting Algorithms', lessons: ['Lesson 1: Bubble & Selection Sort','Lesson 2: Merge Sort','Lesson 3: Quick Sort'], done: [] },
+      { title: 'Module 8: Dynamic Programming', lessons: ['Lesson 1: Intro to DP','Lesson 2: Memoization','Lesson 3: Classic DP Problems'], done: [] },
+    ];
+
+    const container = document.getElementById('modulesContainer');
+    modules.forEach((mod, i) => {
+      const item = document.createElement('div');
+      item.className = 'module-item';
+      item.innerHTML = `
+        <div class="module-header" onclick="toggleModule(this)">
+          <span class="module-title">📦 ${mod.title}</span>
+          <span class="module-toggle">▼</span>
+        </div>
+        <div class="module-body ${i===0?'open':''}">
+          ${mod.lessons.map((l,j) => `
+            <div class="lesson-item ${mod.done.includes(j)?'done':''}" onclick="window.location='lesson.html'">
+              <div class="lesson-left">
+                <span class="lesson-icon">${mod.done.includes(j)?'✅':'▶️'}</span>
+                <span>${l}</span>
+              </div>
+              <span style="font-size:0.75rem;color:var(--text-muted)">~12 min</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      container.appendChild(item);
+    });
+
+    function toggleModule(header) {
+      const toggle = header.querySelector('.module-toggle');
+      const body = header.nextElementSibling;
+      const isOpen = body.classList.contains('open');
+      body.classList.toggle('open', !isOpen);
+      toggle.classList.toggle('open', !isOpen);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Courses — EduAlvoria LMS</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/home.css"/>
+  <link rel="stylesheet" href="../css/course.css"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <div class="navbar-logo-text">Edu<span>Alvoria</span></div>
+    </div>
+<ul class="navbar-nav">
+      <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About</a></li>
+          <li><a href="announcment.html">Announcements</a></li>
+
+      <li><a href="courses.html">Courses</a></li>
+           <li><a href="course-detail.html" class="active">Courses Details</a></li>
+    
+   
+       <li><a href="dashboard-student.html">Student-Dashboard</a></li>
+        <li><a href="admin.dashboard.html">Admin Dashboard</a></li>
+    <li><a href="contact.html">Contact</a></li></ul> 
+    <div class="navbar-actions">
+      <a href="login.html" class="btn btn-outline-white btn-sm">Login</a>
+      <a href="register.html" class="btn btn-accent btn-sm">Register</a>
+    </div>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+  <div class="mobile-nav">
+    <a href="index.html">Home</a>
+    <a href="courses.html">Courses</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="login.html">Login</a>
+    <a href="register.html">Register</a>
+  </div>
+
+  <!-- Hero -->
+  <div class="courses-hero">
+    <h1>Explore All Courses</h1>
+    <p>Choose from 85+ courses taught by expert faculty across all departments.</p>
+    <div class="search-bar-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="Search courses, topics, instructors..." id="searchInput" oninput="filterCourses()"/>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="courses-page">
+    <!-- Filters -->
+    <div class="filter-bar" style="background:white;border-radius:var(--radius);padding:20px 24px;box-shadow:var(--shadow);margin-bottom:28px;display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end">
+      <div style="flex:1;min-width:150px">
+        <label style="display:block;font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:var(--text-muted);margin-bottom:7px">Subject</label>
+        <select class="form-control" id="filterSubject" onchange="filterCourses()">
+          <option value="">All Subjects</option>
+          <option>Computer Science</option>
+          <option>Mathematics</option>
+          <option>Physics</option>
+          <option>Web Development</option>
+          <option>Artificial Intelligence</option>
+        </select>
+      </div>
+      <div style="flex:1;min-width:150px">
+        <label style="display:block;font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:var(--text-muted);margin-bottom:7px">Semester</label>
+        <select class="form-control" id="filterSemester" onchange="filterCourses()">
+          <option value="">All Semesters</option>
+          <option>Semester 1</option>
+          <option>Semester 2</option>
+          <option>Semester 3</option>
+          <option>Semester 4</option>
+        </select>
+      </div>
+      <div style="flex:1;min-width:150px">
+        <label style="display:block;font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:var(--text-muted);margin-bottom:7px">Department</label>
+        <select class="form-control" id="filterDept" onchange="filterCourses()">
+          <option value="">All Departments</option>
+          <option>CS & Engineering</option>
+          <option>Sciences</option>
+          <option>Mathematics</option>
+          <option>Business</option>
+        </select>
+      </div>
+      <button class="btn btn-outline btn-sm" onclick="clearFilters()">Clear Filters</button>
+    </div>
+
+    <!-- Results count -->
+    <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:20px" id="resultsCount">Showing 9 courses</p>
+
+    <!-- Course Grid -->
+    <div class="courses-grid" id="coursesGrid">
+      <div class="course-card" data-subject="Computer Science" data-sem="Semester 1" data-dept="CS & Engineering">
+        <div class="course-thumb" style="background:linear-gradient(135deg,#1a3c5e,#2a5a8c)"><span>💻</span>
+          <div class="course-thumb-badge"><span class="badge badge-accent">Beginner</span></div></div>
+        <div class="course-card-body">
+          <div class="course-card-title">Introduction to Computer Science</div>
+          <div class="course-card-instructor">👤 Dr. Ayesha Khan</div>
+          <p class="course-card-desc">Foundational programming concepts using Python — perfect for absolute beginners entering CS.</p>
+          <div class="course-card-footer">
+            <span class="badge badge-primary">CS101</span>
+            <a href="course-detail.html" class="btn btn-primary btn-sm">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="course-card" data-subject="Computer Science" data-sem="Semester 2" data-dept="CS & Engineering">
+        <div class="course-thumb" style="background:linear-gradient(135deg,#7b2d8b,#a040c0)"><span>📊</span>
+          <div class="course-thumb-badge"><span class="badge badge-success">Intermediate</span></div></div>
+        <div class="course-card-body">
+          <div class="course-card-title">Data Structures & Algorithms</div>
+          <div class="course-card-instructor">👤 Prof. Bilal Raza</div>
+          <p class="course-card-desc">Master arrays, linked lists, trees, and sorting algorithms with real coding problems.</p>
+          <div class="course-card-footer">
+            <span class="badge badge-primary">CS201</span>
+            <a href="course-detail.html" class="btn btn-primary btn-sm">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="course-card" data-subject="Physics" data-sem="Semester 1" data-dept="Sciences">
+        <div class="course-thumb" style="background:linear-gradient(135deg,#1e7a45,#2ecc71)"><span>🧪</span>
+          <div class="course-thumb-badge"><span class="badge badge-accent">Beginner</span></div></div>
+        <div class="course-card-body">
+          <div class="course-card-title">Physics — Mechanics & Dynamics</div>
+          <div class="course-card-instructor">👤 Dr. Omar Farooq</div>
+          <p class="course-card-desc">Comprehensive coverage of Newtonian mechanics, kinematics, and energy systems.</p>
+          <div class="course-card-footer">
+            <span class="badge badge-primary">PHY101</span>
+            <a href="course-detail.html" class="btn btn-primary btn-sm">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="course-card" data-subject="Mathematics" data-sem="Semester 2" data-dept="Mathematics">
+        <div class="course-thumb" style="background:linear-gradient(135deg,#c0392b,#e74c3c)"><span>📐</span>
+          <div class="course-thumb-badge"><span class="badge badge-success">Advanced</span></div></div>
+        <div class="course-card-body">
+          <div class="course-card-title">Calculus & Linear Algebra</div>
+          <div class="course-card-instructor">👤 Prof. Fatima Malik</div>
+          <p class="course-card-desc">Deep dive into differentiation, integration, matrices, and vector spaces for STEM students.</p>
+          <div class="course-card-footer">
+            <span class="badge badge-primary">MAT201</span>
+            <a href="course-detail.html" class="btn btn-primary btn-sm">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="course-card" data-subject="Web Development" data-sem="Semester 3" data-dept="CS & Engineering">
+        <div class="course-thumb" style="background:linear-gradient(135deg,#d68910,#e8a020)"><span>🌐</span>
+          <div class="course-thumb-badge"><span class="badge badge-primary">Popular</span></div></div>
+        <div class="course-card-body">
+          <div class="course-card-title">Web Development — Full Stack</div>
+          <div class="course-card-instructor">👤 Eng. Zara Hussain</div>
+          <p class="course-card-desc">Build full-stack web apps with HTML, CSS, JavaScript, Node.js and MongoDB from scratch.</p>
+          <div class="course-card-footer">
+            <span class="badge badge-primary">WEB301</span>
+            <a href="course-detail.html" class="btn btn-primary btn-sm">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="course-card" data-subject="Artificial Intelligence" data-sem="Semester 4" data-dept="CS & Engineering">
+        <div class="course-thumb" style="background:linear-gradient(135deg,#1a5276,#2980b9)"><span>🤖</span>
+          <div class="course-thumb-badge"><span class="badge badge-success">Advanced</span></div></div>
+        <div class="course-card-body">
+          <div class="course-card-title">Artificial Intelligence Fundamentals</div>
+          <div class="course-card-instructor">👤 Dr. Hassan Siddiqui</div>
+          <p class="course-card-desc">Machine learning, neural networks, and AI ethics with hands-on Python and TensorFlow projects.</p>
+          <div class="course-card-footer">
+            <span class="badge badge-primary">AI401</span>
+            <a href="course-detail.html" class="btn btn-primary btn-sm">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="course-card" data-subject="Computer Science" data-sem="Semester 3" data-dept="CS & Engineering">
+        <div class="course-thumb" style="background:linear-gradient(135deg,#1a6b3c,#27ae60)"><span>🗄️</span>
+          <div class="course-thumb-badge"><span class="badge badge-success">Intermediate</span></div></div>
+        <div class="course-card-body">
+          <div class="course-card-title">Database Management Systems</div>
+          <div class="course-card-instructor">👤 Prof. Nadia Sheikh</div>
+          <p class="course-card-desc">SQL, NoSQL, database design, normalization, and transactions with real project work.</p>
+          <div class="course-card-footer">
+            <span class="badge badge-primary">CS302</span>
+            <a href="course-detail.html" class="btn btn-primary btn-sm">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="course-card" data-subject="Computer Science" data-sem="Semester 4" data-dept="CS & Engineering">
+        <div class="course-thumb" style="background:linear-gradient(135deg,#4a235a,#7d3c98)"><span>🔒</span>
+          <div class="course-thumb-badge"><span class="badge badge-danger">Advanced</span></div></div>
+        <div class="course-card-body">
+          <div class="course-card-title">Cyber Security & Networking</div>
+          <div class="course-card-instructor">👤 Dr. Kamran Ali</div>
+          <p class="course-card-desc">Network protocols, ethical hacking, cryptography and security best practices for professionals.</p>
+          <div class="course-card-footer">
+            <span class="badge badge-primary">CS401</span>
+            <a href="course-detail.html" class="btn btn-primary btn-sm">View Course</a>
+          </div>
+        </div>
+      </div>
+      <div class="course-card" data-subject="Mathematics" data-sem="Semester 1" data-dept="Mathematics">
+        <div class="course-thumb" style="background:linear-gradient(135deg,#154360,#1f618d)"><span>📉</span>
+          <div class="course-thumb-badge"><span class="badge badge-accent">Beginner</span></div></div>
+        <div class="course-card-body">
+          <div class="course-card-title">Statistics & Probability</div>
+          <div class="course-card-instructor">👤 Prof. Sarah Qureshi</div>
+          <p class="course-card-desc">Core statistical methods, probability theory, distributions, and hypothesis testing explained simply.</p>
+          <div class="course-card-footer">
+            <span class="badge badge-primary">MAT101</span>
+            <a href="course-detail.html" class="btn btn-primary btn-sm">View Course</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="noResults" style="display:none;text-align:center;padding:60px 20px">
+      <div style="font-size:3rem;margin-bottom:16px">🔍</div>
+      <h3 style="font-size:1.2rem;color:var(--text-primary);margin-bottom:8px">No courses found</h3>
+      <p>Try different filters or search terms.</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">Edu<span>Alvoria</span></div>
+          <p>Empowering students and educators through technology-driven learning experiences.</p>
+        </div>
+        <div class="footer-col"><h5>Quick Links</h5><ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="login.html">Login</a></li>
+        </ul></div>
+        <div class="footer-col"><h5>Contact</h5><ul>
+          <li>📞 +92 331 2340098</li>
+          <li>✉️ info@thealvoria.com</li>
+        </ul></div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 EduAlvoria by The Alvoria</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    function filterCourses() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const subj = document.getElementById('filterSubject').value;
+      const sem = document.getElementById('filterSemester').value;
+      const dept = document.getElementById('filterDept').value;
+      const cards = document.querySelectorAll('#coursesGrid .course-card');
+      let count = 0;
+      cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        const subjMatch = !subj || card.dataset.subject===subj;
+        const semMatch = !sem || card.dataset.sem===sem;
+        const deptMatch = !dept || card.dataset.dept===dept;
+        const qMatch = !q || text.includes(q);
+        const show = subjMatch && semMatch && deptMatch && qMatch;
+        card.style.display = show ? '' : 'none';
+        if (show) count++;
+      });
+      document.getElementById('resultsCount').textContent = `Showing ${count} course${count!==1?'s':''}`;
+      document.getElementById('noResults').style.display = count===0?'block':'none';
+    }
+    function clearFilters() {
+      document.getElementById('searchInput').value='';
+      document.getElementById('filterSubject').value='';
+      document.getElementById('filterSemester').value='';
+      document.getElementById('filterDept').value='';
+      filterCourses();
+    }
+  </script>
+</body>
+</html>

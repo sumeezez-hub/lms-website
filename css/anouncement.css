@@ -1,0 +1,70 @@
+
+:root {
+  /* Color Palette */
+  --primary: #1a3c5e;
+  --primary-dark: #0f2540;
+  --primary-light: #2a5a8c;
+  --accent: #e8a020;
+  --accent-light: #f5bc50;
+  --success: #2ecc71;
+  --danger: #e74c3c;
+  --warning: #f39c12;
+  --info: #3498db;
+
+  /* Neutral */
+  --white: #e0e2e7;
+  --bg: #f4f6f9;
+  --bg-card: #ffffff;
+  --border: #e0e6ed;
+  --text-primary: #1a2535;
+  --text-secondary: #5a6a7a;
+  --text-muted: #9aabb8;
+
+  /* Sidebar */
+  --sidebar-bg: #0f2540;
+  --sidebar-text: #498dd1;
+  --sidebar-active: #e8a020;
+  --sidebar-width: 260px;
+
+  /* Spacing */
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 18px;
+  --shadow: 0 4px 20px rgba(26,60,94,0.10);
+  --shadow-md: 0 8px 32px rgba(26,60,94,0.15);
+  --shadow-lg: 0 16px 48px rgba(26,60,94,0.20);
+
+  /* Typography */
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+}.section { padding: 90px 5%; }
+  .section-label {
+    font-size: .8rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; color: var(--white);
+    margin-bottom: 16px;
+  }
+  .section-sub { color: var(--muted); font-size: 1.05rem; line-height: 1.7; max-width: 560px; }
+
+  .announce-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin-top: 50px; }
+  .announce-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 16px; padding: 28px;
+    border-left: 3px solid var(--accent2);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .announce-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+  .announce-tag {
+    display: inline-block; font-size: .75rem; font-weight: 700;
+    padding: 4px 10px; border-radius: 6px; margin-bottom: 12px;
+    text-transform: uppercase; letter-spacing: .5px;
+  }
+  .tag-notice { background: rgba(232,197,71,0.15); color: var(--accent); }
+  .tag-event { background: rgba(77,184,200,0.15); color: var(--accent2); }
+  .tag-urgent { background: rgba(77, 5, 5, 0.15); color: #e87070; }
+  .announce-title { font-weight: 700; font-size: 1.05rem; color: var(--white); margin-bottom: 8px; }
+  .announce-desc { color: var(--muted); font-size: .9rem; line-height: 1.6; margin-bottom: 14px; }
+  .announce-date { font-size: .8rem; color: var(--muted); }

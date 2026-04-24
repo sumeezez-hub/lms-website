@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login — EduAlvoria LMS</title>
+  <link rel="stylesheet" href="../css/auth.css">
+  <link rel="stylesheet" href="../css/style.css">
+  
+</head>
+<body>
+  <div class="auth-wrapper">
+    <div class="auth-left">
+      <div class="auth-left-content">
+        <a href="index.html" class="auth-back">← Back to Home</a>
+        <div class="auth-brand">Edu<span>Alvoria</span></div>
+        <h2>Welcome back,<br/>Scholar!</h2>
+        <p>Continue your learning journey. Your courses and progress are waiting for you.</p>
+        <div class="auth-features">
+          <div class="auth-feature"><span>🎓</span> Access all your enrolled courses</div>
+          <div class="auth-feature"><span>📊</span> Track learning progress</div>
+          <div class="auth-feature"><span>📋</span> View pending assignments</div>
+          <div class="auth-feature"><span>📢</span> Read latest announcements</div>
+        </div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <h3>Sign In</h3>
+          <p>Enter your credentials to access your account</p>
+        </div>
+        <div id="loginForm">
+          <div class="form-group">
+            <label class="form-label">Email / Username</label>
+            <input type="text" class="form-control" id="loginEmail" placeholder="you@university.edu"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <div class="input-icon-wrap">
+              <input type="password" class="form-control" id="loginPassword" placeholder="Enter your password"/>
+              <button class="input-icon-btn" onclick="togglePassword('loginPassword', this)">👁</button>
+            </div>
+          </div>
+          <div class="form-group form-row-split">
+            <label class="checkbox-label">
+              <input type="checkbox" id="rememberMe"/>
+              <span class="checkmark"></span>
+              Remember me
+            </label>
+            <a href="#" class="forgot-link">Forgot password?</a>
+          </div>
+          <button class="btn btn-primary w-full" onclick="handleLogin()">
+            Sign In →
+          </button>
+          <div class="auth-divider"><span>or</span></div>
+          <div class="role-select">
+            <p class="role-label">Demo Login As:</p>
+            <div class="role-btns">
+              <button class="role-btn" onclick="demoLogin('student')">👨‍🎓 Student</button>
+              <button class="role-btn" onclick="demoLogin('teacher')">👨‍🏫 Teacher</button>
+              <button class="role-btn" onclick="demoLogin('admin')">🛡️ Admin</button>
+            </div>
+          </div>
+          <p class="auth-switch">Don't have an account? <a href="register.html">Register here</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../js/main.js"></script>
+  <script>
+    function togglePassword(id, btn) {
+      const input = document.getElementById(id);
+      if (input.type === 'password') {
+        input.type = 'text'; btn.textContent = '🙈';
+      } else {
+        input.type = 'password'; btn.textContent = '👁';
+      }
+    }
+    function handleLogin() {
+      const email = document.getElementById('loginEmail').value;
+      const pass = document.getElementById('loginPassword').value;
+      if (!email || !pass) { showToast('Please fill in all fields', 'danger'); return; }
+      showToast('Logging in...', 'info');
+      setTimeout(() => { window.location.href = './pages/dashboard-student.html'; }, 1200);
+    }
+    function demoLogin(role) {
+      const routes = { student: './pages/dashboard-student.html', teacher: './pages/dashboard-teacher.html', admin: './pages/dashboard-admin.html' };
+      showToast(`Logging in as ${role}...`, 'info');
+      setTimeout(() => { window.location.href = routes[role]; }, 1000);
+    }
+  </script>
+</body>
+</html>
